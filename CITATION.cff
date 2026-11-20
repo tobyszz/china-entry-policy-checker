@@ -1,0 +1,10 @@
+cff-version: "1.2.0"
+message: "If you cite this tool, please also cite the official sources for the specific policy."
+title: "China Entry Policy Checker"
+type: software
+authors:
+  - name: "China Hike Travel"
+version: "0.2.0"
+date-released: 2026-11-20
+repository-code: "https://github.com/tobyszz/china-entry-policy-checker"
+url: "https://chinahiketravel.com/"

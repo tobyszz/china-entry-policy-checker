@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Find which mainland China entry or transit rules could apply to your trip, with official sources."><title>China Entry Checker | China Hike Travel</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f5f5ee;color:#21352e;font:16px/1.55 system-ui,sans-serif}a{color:#155646;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b67919;outline-offset:3px}header{background:#15382e;color:white}header div,main,footer{width:min(100% - 2rem,46rem);margin:auto}header div{padding:2.4rem 0 2.2rem}.kicker{letter-spacing:.16em;font-size:.72rem;font-weight:750;text-transform:uppercase}h1{font:700 clamp(2.1rem,7vw,3.4rem)/1 Georgia,serif;margin:.55rem 0 .75rem}header p{margin:0;color:#dbe8dc}main{padding:1.5rem 0}.card{background:#fff;border:1px solid #cbd8cb;border-radius:1rem;padding:clamp(1rem,4vw,1.6rem);margin-bottom:1rem}.mode{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:0 0 1.4rem}.mode button{border:1px solid #8aab98;background:white;color:#183b2d;min-height:48px;width:100%;line-height:1.3;font-weight:700}.mode button[aria-pressed=true]{color:white;background:#215744;border-color:#215744}button,input,select{font:inherit;border-radius:.55rem}button{cursor:pointer}h2{font-size:1.26rem;margin:0 0 .45rem;line-height:1.3}h3{font-size:1.04rem;margin:.45rem 0}.hint{font-size:.91rem;color:#4b6155;margin:.25rem 0 1rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.span{grid-column:1/-1}label.field{display:grid;gap:.3rem;font-weight:650;min-width:0}input:not([type=checkbox]),select{padding:.55rem .65rem;width:100%;min-width:0;min-height:47px;border:1px solid #8ca397;background:#fff;color:#21352e}small{display:block;color:#4b6155;font-weight:400;line-height:1.4}fieldset{border:1px solid #b4c5b9;border-radius:.65rem;margin:1.1rem 0 0;padding:.8rem;min-width:0}legend{font-weight:700;padding:0 .3rem}label.check{display:flex;align-items:flex-start;gap:.45rem;padding:.35rem .1rem}input[type=checkbox]{width:1.08rem;height:1.08rem;accent-color:#215744;flex:none;margin:.28rem .2rem 0 0}.primary{width:100%;min-height:49px;background:#215744;color:white;border:0;font-weight:750;margin-top:1.25rem}.secondary{background:#fff;border:1px solid #8aab98;color:#18523e;padding:.45rem .8rem;font-weight:700;min-height:42px}.subtle{border:0;background:transparent;color:#18523e;padding:.2rem 0;text-decoration:underline;text-underline-offset:3px;min-height:44px}.success{border-left:.36rem solid #286953}.caution{border-left:.36rem solid #a9741b}.negative{border-left:.36rem solid #9f4a32}.sources{font-size:.91rem}summary{font-weight:700;cursor:pointer;padding:.28rem 0}.facts p{margin:.45rem 0 1rem;color:#47594f}footer{padding:0 0 2rem;color:#4b6155;font-size:.9rem}button:disabled{opacity:.6;cursor:default}[hidden]{display:none!important}@media(max-width:420px){.fields{grid-template-columns:1fr}.mode button{padding:.35rem}}@media print{header{color:black;background:#fff}header p{color:black}.mode,#form,footer{display:none}}
+</style></head><body>
+<header><div><div class="kicker">China Hike Travel · Trip planning</div><h1>China Entry Checker</h1><p>Find out if you may need a visa for your mainland China trip.</p></div></header>
+<main>
+<noscript><p class="card">The interactive checker needs JavaScript. You can still use the official sources under “Before you travel” below.</p></noscript>
+<section class="card" aria-label="Check your trip" id="app" hidden>
+<div class="mode" role="group" aria-label="Trip type"><button type="button" id="visit" aria-pressed="true">Visit China</button><button type="button" id="transit" aria-pressed="false">Transit to a third place</button></div>
+<h2 id="modeTitle">A tourism visit to mainland China</h2><p class="hint" id="modeHelp">Check a short trip using a valid ordinary passport. Dates are in China time.</p>
+<form id="form" novalidate>
+<div class="fields">
+<label class="field span">Ordinary passport country<select name="country" required><option value="">Choose your passport country</option></select></label>
+<label class="field">Arrival date<input type="date" name="date" required></label>
+<label class="field">Departure date<input type="date" name="leave" required></label>
+</div>
+<p class="hint" id="count" aria-live="polite" hidden></p>
+<button type="button" class="subtle" id="otherType">I have another passport type, or I’m not traveling for tourism</button>
+<p class="hint" hidden id="otherHelp">This tool models ordinary passports and tourism. For another travel document, work, study or another purpose, check the <a href="https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/" target="_blank" rel="noopener">official visa guidance</a> and ask the Chinese embassy about your case.</p>
+<fieldset id="transitFields" hidden><legend>Your onward trip</legend><p class="hint">Use the stops immediately before and after mainland China. Hong Kong and Macao are separate regions for this check.</p>
+<div class="fields">
+<label class="field">Last place before mainland China<select name="origin"><option value="">Choose a country or region</option></select></label>
+<label class="field">First place after mainland China<select name="onward"><option value="">Choose a country or region</option></select></label>
+<label class="field">Mainland entry checkpoint<select name="inPort"><option value="">Choose the exact checkpoint</option></select></label>
+<label class="field">Mainland exit checkpoint<select name="outPort"><option value="">Choose the exact checkpoint</option></select></label>
+<label class="field" id="arrivalTime" hidden>Arrival time in China<input type="time" name="arriveClock"></label>
+<label class="field">Departure time in China<input type="time" name="clock"></label></div>
+<fieldset id="areas"><legend>Mainland areas on this trip</legend><small>Include both port locations and all other cities or areas you plan to pass through. If anything is missing, select “Somewhere else or unsure”.</small></fieldset>
+<fieldset><legend>What you need to have</legend><label class="check"><input type="checkbox" name="ticket"> I have a confirmed onward ticket with a date and seat, and can enter the destination.</label><label class="check"><input type="checkbox" name="passport"> My ordinary passport is valid for at least three months.</label></fieldset>
+</fieldset>
+<button type="submit" class="primary" id="submit">Check my tourist visit</button>
+<button type="button" class="subtle" id="example">Try a sample visit</button>
+</form></section>
+<section hidden class="card" id="result" aria-live="polite" tabindex="-1"></section>
+<section class="card facts"><h2>Before you travel</h2>
+<details><summary>Does this guarantee entry or access to a trail?</summary><p>No. Chinese border inspection decides whether you may enter. A trail’s opening, local permits and the international entry policy are separate. For Tiger Leaping Gorge, check the precise site: the developed Lijiang-side visitor site is geographically in a listed transit area; Shangri-La’s Diqing-side site is not. Even for Lijiang, confirm that every stop and the route there stay within permitted areas. <a href="https://en.nia.gov.cn/n147418/n147463/c183412/part/194194.png">Official transit area table</a>.</p></details>
+<details><summary>Do I need an arrival card or lodging registration?</summary><p>Use the <a href="https://en.nia.gov.cn/n147418/n147463/c191530/content.html">free official arrival card channel</a> if required. Hotels handle registration for hotel stays. For non-hotel lodging, the traveler or host must register within 24 hours, <a href="https://en.nia.gov.cn/n147413/c237295/content.html">online or through a competent local authority</a>.</p></details>
+<details><summary>Which rules does this check?</summary><p>Short ordinary-passport tourism visits under the published unilateral list and selected bilateral cases, and 240-hour transit for the listed nationalities at a limited set of verified checkpoints. Other entry schemes, including short direct transit and the Xishuangbanna ASEAN organized-group rule, are not assessed. See the <a href="https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/">official tourist entry FAQ</a> and <a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html">complete official transit rules</a>.</p></details>
+</section></main>
+<footer><a href="https://chinahiketravel.com/">China Hike Travel</a> · v0.2.0 · Official rules checked 20 November 2026. This file works offline. Your answers stay in this tab; no account, tracking or upload.<p>Suggested citation: China Hike Travel. (2026). <cite>China Entry Checker</cite> (v0.2.0, official rules checked 2026-11-20).</p></footer>
+<script type="application/json" id="rules">{"version":"0.2.0","checked":"2026-11-20","scope":"Current/future only; mainland China ordinary passport tourism and 240-hour transit. The transit port and region menu is a subset of official coverage.","sources":{"mfa":"https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/","nia":"https://en.nia.gov.cn/n147418/n147463/c183412/content.html","ports":"https://en.nia.gov.cn/n147418/n147463/c183412/part/194194.png","ca":"https://ca.china-embassy.gov.cn/lsyw/lszj/mqzc00/gjmq00/202501/t20250110_11530399.htm","sh":"https://english.shanghai.gov.cn/en-ServicesandGuides-FAQs-Visas/20261026/2c0e242241104bf79cabd64ad96b7290.html","vn":"https://en.nia.gov.cn/n147418/n147468/c217849/content.html","sg":"https://sg.china-embassy.gov.cn/eng/lsfwx/va/zgqz/202609/t20260918_12025190.htm","kz":"https://kz.china-embassy.gov.cn/chn/lsfw/zhengjian/qianzheng/202604/t20260424_11899222.htm","group":"https://en.nia.gov.cn/n147418/n147463/c180637/content.html","card":"https://en.nia.gov.cn/n147418/n147463/c191530/content.html","stay":"https://en.nia.gov.cn/n147413/c237295/content.html","law":"https://en.nia.gov.cn/n147418/n147458/c155978/content.html","unilateralClock":"https://en.nia.gov.cn/n147418/n147463/c183390/content.html","nextDay":"https://en.nia.gov.cn/n147418/n147468/c187308/content.html","us":"https://us.china-embassy.gov.cn/eng/lsfw/zj/notice/202509/t20250920_11712385.htm","my":"https://my.china-embassy.gov.cn/eng/fwzc/lsyw/qz/202508/t20250801_11681401.htm","th":"https://th.china-embassy.gov.cn/eng/zgqz/va/202305/t20230521_11080898.htm","mutual":"https://cs.mfa.gov.cn/lh/lhqz_149493/list/202607/t20260713_11981384.html","lijiangGorge":"https://www.ynxc.gov.cn/html/2025/dianbanjingpin_0126/3019457.html","diqingGorge":"https://en.xgllhtx.cn/"},"unilateral":{"snapshotStart":"2026-11-20","standardThrough":"2026-12-31","maxDays":30,"dayOne":"day after entry","purpose":["tourism","business","visit","exchange","transit"],"standard":["FR","DE","IT","ES","NL","CH","IE","HU","AT","BE","LU","NZ","AU","PL","PT","GR","CY","SI","SK","NO","FI","DK","IS","AD","MC","LI","KR","BG","RO","HR","ME","MK","MT","EE","LV","JP","BR","AR","CL","PE","UY","SA","OM","KW","BH","SE","CA","GB"],"exceptions":{"RU":"2027-12-31","BN":null},"sourceIds":["mfa","unilateralClock"]},"bilateral":{"SG":{"effective":"2024-02-09","maxDays":30,"sourceIds":["sg"]},"KZ":{"effective":"2023-11-10","maxDays":30,"maxRolling":90,"rollingWindow":180,"dayOne":"day of entry","sourceIds":["kz"]}},"transit":{"snapshotStart":"2026-11-20","maxHours":240,"clock":"00:00 China time following date of entry","minValidityMonths":3,"purpose":["tourism","business","visit","transit"],"countryCount":57,"officialPortCount":65,"countries":["AL","AT","BY","BE","BA","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LT","LU","MT","MC","ME","NL","MK","NO","PL","PT","RO","RU","RS","SK","SI","ES","SE","CH","UA","GB","AR","BR","CA","CL","MX","US","AU","NZ","BN","ID","JP","KG","QA","SG","KR","AE","VN"],"countryAdditions":{"VN":"2026-08-20","KG":"2026-08-20"},"supportedPorts":{"PVG":"Shanghai Pudong International Airport","SHA":"Shanghai Hongqiao International Airport","KMG":"Kunming Changshui International Airport","LJG":"Lijiang Sanyi International Airport","MOHAN_RAIL":"Mohan Railway Port","CTU":"Chengdu Shuangliu International Airport","TFU":"Chengdu Tianfu International Airport","HKG_WK":"Hong Kong West Kowloon high-speed rail port (mainland controls)","PEK":"Beijing Capital International Airport (PEK)","PKX":"Beijing Daxing International Airport (PKX)","CAN":"Guangzhou Baiyun International Airport (CAN)","SZX":"Shenzhen Bao'an International Airport (SZX)"},"ambiguousPorts":{"MOHAN":"Mohan (crossing type unspecified)"},"nonlistedPorts":{"MOHAN_ROAD":"Mohan Highway Port"},"supportedAreas":{"BJ":"Beijing","SH":"Shanghai","GD":"Guangdong (including Guangzhou and Shenzhen)","YN_KM":"Kunming","YN_LJ":"Lijiang","YN_XSBN":"Xishuangbanna","SC_CD":"Chengdu","YN_LJ_GORGE":"Tiger Leaping Gorge: Lijiang / Longpan visitor site"},"outsideAreas":{"YN_DQ":"Diqing, including Yubeng","SC_AB":"Aba, including Mount Siguniang","YN_DQ_GORGE":"Tiger Leaping Gorge: Shangri-La / Diqing visitor site"},"sourceIds":["nia","ports","ca","sh","vn","nextDay"],"localSiteSourceIds":["lijiangGorge","diqingGorge","ports"]},"advisories":{"group":{"effective":"2025-02-10","sourceIds":["group"],"assessment":"manual only"},"arrivalCard":{"sourceIds":["card"]},"accommodation":{"onlineNationwideFrom":"2026-09-21","sourceIds":["stay"]},"localAccess":{"sourceIds":["law"]}},"isoPlaces":["AW","AF","AO","AI","AX","AL","AD","AE","AR","AM","AS","AQ","TF","AG","AU","AT","AZ","BI","BE","BJ","BQ","BF","BD","BG","BH","BS","BA","BL","BY","BZ","BM","BO","BR","BB","BN","BT","BV","BW","CF","CA","CC","CH","CL","CN","CI","CM","CD","CG","CK","CO","KM","CV","CR","CU","CW","CX","KY","CY","CZ","DE","DJ","DM","DK","DO","DZ","EC","EG","ER","EH","ES","EE","ET","FI","FJ","FK","FR","FO","FM","GA","GB","GE","GG","GH","GI","GN","GP","GM","GW","GQ","GR","GD","GL","GT","GF","GU","GY","HK","HM","HN","HR","HT","HU","ID","IM","IN","IO","IE","IR","IQ","IS","IL","IT","JM","JE","JO","JP","KZ","KE","KG","KH","KI","KN","KR","KW","LA","LB","LR","LY","LC","LI","LK","LS","LT","LU","LV","MO","MF","MA","MC","MD","MG","MV","MX","MH","MK","ML","MT","MM","ME","MN","MP","MZ","MR","MS","MQ","MU","MW","MY","YT","NA","NC","NE","NF","NG","NI","NU","NL","NO","NP","NR","NZ","OM","PK","PA","PN","PE","PH","PW","PG","PL","PR","KP","PT","PY","PS","PF","QA","RE","RO","RU","RW","SA","SD","SN","SG","GS","SH","SJ","SB","SL","SV","SM","SO","PM","RS","SS","ST","SR","SK","SI","SE","SZ","SX","SC","SY","TC","TD","TG","TH","TJ","TK","TM","TL","TO","TT","TN","TR","TV","TW","TZ","UG","UA","UM","UY","US","UZ","VA","VC","VE","VG","VI","VN","VU","WF","WS","YE","ZA","ZM","ZW"]}</script>
+<script>
+"use strict";
+function evaluate(R,x){
+ const day=864e5,toDay=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return NaN;const t=Date.parse(s+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t:NaN};
+ const result=(code,title,reason,next,links=["mfa"],action)=>({code,title,reason,next,links,action});
+ const {country,date,leave,mode}=x;
+ const a=toDay(date), d=toDay(leave), days=(d-a)/day;
+ if(!country||!Number.isFinite(a)||!Number.isFinite(d))return result("details","Add your passport country and dates","Both dates are local mainland China dates.","Enter your arrival and departure dates to continue.",[]);
+ if(d<a)return result("details","Departure is earlier than arrival","The departure date must be on or after your arrival date.","Correct the two trip dates.",[]);
+ if(date<R.checked)return result("details","This checker does not cover past trips","The tool uses a forward-looking policy snapshot checked "+R.checked+".","Check archived rules with the Chinese embassy if you need an earlier date.");
+ const u=R.unilateral,t=R.transit;
+ if(mode==="visit"){
+  const b=R.bilateral[country];
+  if(b){
+   if(country==="SG"&&days<30)return result("match","You may be able to visit without a visa","The Singapore–China agreement covers ordinary passport holders for short visits of up to 30 days.","Travel with your valid ordinary passport and confirm that the purpose and exact dates fit the agreement.",b.sourceIds);
+   if(country==="KZ")return result("details","Your recent stays matter","The Kazakhstan–China agreement allows up to 30 days per visit counting the entry date, and 90 days in any 180-day period.","Check the days already spent in China and your planned stay. Contact the Chinese embassy if you are close to either limit.",b.sourceIds);
+   return result("details","Confirm your exact dates with the embassy","Your planned stay is at or beyond the checker’s 30-day visit boundary for the Singapore agreement.","Ask how the days are counted or arrange the appropriate visa if the trip is too long.",b.sourceIds);
+  }
+  const listed=u.standard.includes(country), exception=Object.hasOwn(u.exceptions,country);
+  if(listed||exception){
+   const until=listed?u.standardThrough:u.exceptions[country];
+   if(until&&date>until)return result("details","Your dates are beyond the confirmed waiver period","The latest official notice covers arrivals through "+until+". It does not confirm an extension for your dates.","Check the latest embassy notice before booking. If there is no extension, arrange a visa unless another rule applies.",u.sourceIds);
+   if(days>u.maxDays)return result("no","Your stay is longer than the 30-day tourist waiver","Your departure is "+days+" calendar days after arrival; this waiver counts from the following day.","Shorten the trip or apply for the appropriate visa before travel.",u.sourceIds);
+   return result("match","You may be able to visit without a visa","Your ordinary passport and dates fit the published 30-day waiver for tourism. China counts the stay from the day after arrival.","Keep your passport valid through the trip and carry proof of return/onward travel and accommodation. Recheck the official notice before you fly.",u.sourceIds);
+  }
+  if(country==="US")return result("no","Plan for a tourist visa unless a separate exemption applies","A U.S. ordinary passport is not covered by the unilateral tourist waiver. The 240-hour transit rule is separate and needs an onward trip to a different country or region.","For a regular visit, check the Chinese embassy’s tourist visa instructions. If you continue to a third place, check transit instead.",["us","nia"],"transit");
+  if(country==="MY"||country==="TH")return result("details","A separate agreement may cover this visit","China has a bilateral waiver with your passport country. This checker does not verify all the treaty conditions or your recent stays.","Open your country’s Chinese embassy guidance to confirm exactly how many days you can stay and whether prior visits count.",[country==="MY"?"my":"th"]);
+  return result("details","This checker can’t confirm a tourist waiver for this passport","Not all bilateral or regional exemptions are modeled. This result does not establish whether you need a visa.","Check the official mutual visa-exemption list or ask the Chinese embassy serving your passport country before booking.",["mutual","mfa"]);
+ }
+ const tr=(...z)=>result(...z,["nia","ports"]);
+ if(!t.countries.includes(country))return tr("no","This passport is not on the 240-hour transit list","The published program covers 57 passport nationalities; this passport is not one of them.","Check a visitor visa or another applicable exemption. A different direct-transit rule may apply to short connections.");
+ if(!x.origin||!x.onward)return tr("details","Add where you enter from and where you go next","The program compares the last place before mainland China with the first place after it.","Select the two adjacent places shown on your itinerary, not your passport country.");
+ if(x.origin===x.onward)return tr("no","A return to the same place is not eligible transit","The countries or regions immediately before and after mainland China are the same.","Use the visitor rules instead, or check an actual onward itinerary to a different country or region.");
+ if(!x.inPort||!x.outPort)return tr("details","Add your entry and exit ports","Both mainland border checkpoints are part of the transit check.","Use the exact airport, railway station or border crossing on your booking.");
+ if(Object.hasOwn(t.nonlistedPorts,x.inPort)||Object.hasOwn(t.nonlistedPorts,x.outPort))return tr("no","Mohan Highway is not a 240-hour transit port","Mohan Railway is listed, but Mohan Highway is a different border crossing. The ASEAN group exemption has separate rules.","Confirm whether you are actually using rail. For the road crossing, check a different independently applicable option.");
+ if([x.inPort,x.outPort].includes("MOHAN"))return tr("details","Which Mohan crossing is on your ticket?","The railway and highway crossings have different policies.","Select Mohan Railway or Mohan Highway to continue.");
+ if(!Object.hasOwn(t.supportedPorts,x.inPort)||!Object.hasOwn(t.supportedPorts,x.outPort))return tr("details","Check these ports against the official list","This version only verifies the named ports in its menu. An unlisted option here does not mean the port is ineligible.","Open the official port and area table and ask border inspection about any port you can’t verify.");
+ if((x.inPort==="HKG_WK"&&x.origin!=="HK")||(x.outPort==="HKG_WK"&&x.onward!=="HK"))return tr("details","Check the Hong Kong rail portion of your trip","The West Kowloon checkpoint is in Hong Kong, where mainland checks can take place.","If your train crosses directly between mainland China and Hong Kong, select Hong Kong for the adjacent place on that leg.");
+ if(!x.areas?.length)return tr("details","Select where you’ll go inside mainland China","The transit waiver restricts places you can visit and travel through.","Select your entry and departure cities and any stops in between. Choose ‘Somewhere else or unsure’ if any location is missing.");
+ if(x.areas.includes("GORGE"))return tr("details","Which Tiger Leaping Gorge site is on your itinerary?","The Lijiang and Shangri-La entrances are administered separately and fall under different transit boundaries.","Confirm the ticketed entrance and your entire route, then select Lijiang Upper Gorge or Shangri-La/Diqing.");
+ if(x.areas.some(a=>Object.hasOwn(t.outsideAreas,a)))return tr("no","Part of your itinerary is outside the transit area","At least one selected stop is not in an area permitted under 240-hour transit.","Change the itinerary or check a separate national-entry route. Local trail opening and permits still need their own check.");
+ if(x.areas.some(a=>!Object.hasOwn(t.supportedAreas,a)))return tr("details","Verify all your stops with border inspection","This checker cannot confirm one or more of the areas on your route.","Open the official area table and ask about the exact cities and crossings before booking.");
+ const siteMap={PEK:"BJ",PKX:"BJ",CAN:"GD",SZX:"GD",PVG:"SH",SHA:"SH",KMG:"YN_KM",LJG:"YN_LJ",MOHAN_RAIL:"YN_XSBN",CTU:"SC_CD",TFU:"SC_CD"};
+ const areaKeys=x.areas.includes("YN_LJ_GORGE")?[...x.areas,"YN_LJ"]:x.areas;
+ if([x.inPort,x.outPort].some(p=>siteMap[p]&&!areaKeys.includes(siteMap[p])))return tr("details","Include the areas around both mainland ports","The selected stops don’t include one of your entry or exit locations.","Select the port cities and every other mainland area you’ll travel through.");
+ if(x.ticket!=="yes")return tr("details","Confirm your onward ticket before travel","Border inspection checks a confirmed onward date and seat, as well as permission to enter your next destination.","Verify both items before relying on transit and keep the booking available for inspection.");
+ if(x.passport!=="yes")return tr("details","Check at least three months of passport validity","A valid ordinary passport with at least three months left is required for this transit branch.","Recheck your passport’s expiry date or consult the border authority.");
+ if(!/^\d{2}:\d{2}$/.test(x.clock||""))return tr("details","Add your departure time","The 240-hour rule uses a specific local deadline, not just a date.","Enter the booked time in China time (UTC+8).");
+ const depart=Date.parse(leave+"T"+x.clock+":00Z"),deadline=a+11*day;
+ if(d===a){if(!/^\d{2}:\d{2}$/.test(x.arriveClock||"")||x.clock<=x.arriveClock)return tr("details","Confirm the order of your same-day arrival and departure","Both times need to be in China time and departure must follow arrival.","Check the ticket times. If you remain in the port, ask whether 24-hour direct transit is the applicable option.");}
+ if(!Number.isFinite(depart)||depart===deadline)return tr("details","Your departure needs a time or deadline check","Your departure time is missing/invalid or exactly on the calculated cutoff.","Use an earlier departure and verify the deadline on any permit issued.");
+ if(depart>deadline)return tr("no","Your trip exceeds the 240-hour transit window","The clock starts at midnight after the arrival date in China.","Change your departure or obtain a different applicable entry permission.");
+ return result("match","Your itinerary may qualify for 240-hour transit","The answers you entered fit the passport, itinerary, port and area rules covered here. The clock starts at midnight after arrival.","Carry your confirmed ticket and passport. At the checkpoint, request temporary entry and confirm your permitted areas and exact deadline.",["nia","ports","nextDay"]);
+}
+/* DOM */
+const R=JSON.parse(document.getElementById("rules").textContent);
+const $$=id=>document.getElementById(id);
+const f=$$("form"),s=f.elements,result=$$("result");
+const rr=new Intl.DisplayNames(["en"],{type:"region"});
+const names=Object.fromEntries(R.isoPlaces.filter(k=>k!=="CN").map(k=>[k,rr.of(k)]));
+names.GB="United Kingdom";names.US="United States";names.HK="Hong Kong";names.MO="Macao";names.KR="South Korea";names.TW="Taiwan";
+const options=(sel,map)=>Object.entries(map).sort((a,b)=>a[1].localeCompare(b[1])).forEach(([key,value])=>sel.add(new Option(value,key)));
+options(s.country,{...names,OTHER:"Not listed / other"});options(s.origin,names);options(s.onward,names);
+for(const v of [s.inPort,s.outPort])options(v,{...R.transit.supportedPorts,...R.transit.ambiguousPorts,...R.transit.nonlistedPorts,OTHER:"Port not shown / unsure"});
+const parts={...R.transit.supportedAreas,...R.transit.outsideAreas,GORGE:"Tiger Leaping Gorge, side not known",OTHER:"Somewhere else or unsure"};
+for(const [k,v] of Object.entries(parts)){
+ const label=document.createElement("label"),e=document.createElement("input");label.className="check";e.type="checkbox";e.name="area";e.value=k;label.append(e,v);$$("areas").append(label);
+}
+let mode="visit";
+function state(next){
+ mode=next;
+ $$("visit").setAttribute("aria-pressed",String(mode==="visit"));
+ $$("transit").setAttribute("aria-pressed",String(mode==="transit"));
+ $$("transitFields").hidden=mode==="visit";
+ $$("modeTitle").textContent=mode==="visit"?"A tourism visit to mainland China":"Onward travel through mainland China";
+ $$("modeHelp").textContent=mode==="visit"?"Check a short trip using a valid ordinary passport. Dates are in China time.":"Check a 240-hour stop with an onward ticket. Use a valid ordinary passport and dates in China time.";
+ $$("submit").textContent=mode==="visit"?"Check my tourist visit":"Check my transit";
+ $$("example").textContent=mode==="visit"?"Try a sample visit":"Try a sample transit";
+ result.hidden=true;updateDates();
+}
+for(const id of ["visit","transit"])$$(id).addEventListener("click",()=>state(id));
+function updateDates(){
+ const date=s.date.value,leave=s.leave.value,p=$$("count");
+ p.hidden=!date||!leave;
+ if(!p.hidden){
+  const days=(Date.parse(leave)-Date.parse(date))/864e5;
+  p.textContent=days<0?"Check the dates: departure is before arrival.":days===0?"Same-day arrival and departure.":days+" calendar "+(days===1?"day":"days")+" after arrival.";
+ }
+ $$("arrivalTime").hidden=!date||date!==leave;
+}
+for(const n of [s.date,s.leave])n.addEventListener("input",updateDates);
+f.addEventListener("input",()=>{result.hidden=true;});
+$$("otherType").setAttribute("aria-controls","otherHelp");
+$$("otherType").setAttribute("aria-expanded","false");
+$$("otherType").addEventListener("click",()=>{const h=$$("otherHelp");h.hidden=!h.hidden;$$("otherType").setAttribute("aria-expanded",String(!h.hidden));});
+const linkNames={mfa:"Official visa-free entry FAQ",unilateralClock:"Official day-count guidance",sg:"Chinese embassy in Singapore",kz:"Chinese embassy in Kazakhstan",us:"U.S. tourist visa instructions",my:"Chinese embassy in Malaysia",th:"Chinese embassy in Thailand",mutual:"Official bilateral agreement list",nia:"Official 240-hour rule",ports:"Official port and area table",nextDay:"Official transit clock"};
+function show(){
+ const body=new FormData(f),x=Object.fromEntries(body);x.areas=body.getAll("area");x.mode=mode;x.ticket=s.ticket.checked?"yes":"no";x.passport=s.passport.checked?"yes":"no";
+ const o=evaluate(R,x);
+ result.className="card "+({match:"success",no:"negative",details:"caution"}[o.code]);
+ const h=document.createElement("h2"),p=document.createElement("p"),next=document.createElement("p"),strong=document.createElement("strong");
+ h.textContent=o.title;p.textContent=o.reason;strong.textContent="What to do next: ";next.append(strong,o.next);result.replaceChildren(h,p,next);
+ if(o.links.length){const list=document.createElement("p");list.className="sources";o.links.forEach((k,i)=>{const a=document.createElement("a");a.href=R.sources[k];a.textContent=linkNames[k];a.target="_blank";a.rel="noopener";if(i)list.append(" · ");list.append(a);});result.append(list);}
+ if(o.action==="transit"){const go=document.createElement("button");go.type="button";go.className="secondary";go.textContent="Check my transit instead";go.addEventListener("click",()=>{state("transit");$$("transit").focus();});result.append(go);}
+ result.hidden=false;result.focus();
+}
+f.addEventListener("submit",e=>{e.preventDefault();show();});
+$$("example").addEventListener("click",()=>{
+ Object.entries(mode==="visit"?{country:"FR",date:"2026-11-24",leave:"2026-12-02"}:{country:"US",date:"2026-11-24",leave:"2026-11-28",origin:"US",onward:"JP",inPort:"PVG",outPort:"PVG",clock:"16:00"}).forEach(([k,v])=>{s[k].value=v;});
+ if(mode==="transit"){
+  for(const e of f.querySelectorAll('[name="area"]'))e.checked=e.value==="SH";
+  s.ticket.checked=true;s.passport.checked=true;
+ }
+ updateDates();show();
+});
+$$("app").hidden=false;
+</script></body></html>
+
