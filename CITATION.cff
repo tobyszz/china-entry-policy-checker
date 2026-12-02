@@ -4,7 +4,7 @@ title: "China Entry Policy Checker"
 type: software
 authors:
   - name: "China Hike Travel"
-version: "0.2.0"
-date-released: 2026-11-20
+version: "0.2.1"
+date-released: 2026-12-02
 repository-code: "https://github.com/tobyszz/china-entry-policy-checker"
-url: "https://chinahiketravel.com/"
+url: "https://chinahiketravel.com/entry-policy/"

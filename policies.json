@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "checked": "2026-11-20",
+  "version": "0.2.1",
+  "checked": "2026-12-02",
   "scope": "Current/future only; mainland China ordinary passport tourism and 240-hour transit. The transit port and region menu is a subset of official coverage.",
   "sources": {
     "mfa": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
@@ -22,11 +22,13 @@
     "th": "https://th.china-embassy.gov.cn/eng/zgqz/va/202305/t20230521_11080898.htm",
     "mutual": "https://cs.mfa.gov.cn/lh/lhqz_149493/list/202607/t20260713_11981384.html",
     "lijiangGorge": "https://www.ynxc.gov.cn/html/2025/dianbanjingpin_0126/3019457.html",
-    "diqingGorge": "https://en.xgllhtx.cn/"
+    "diqingGorge": "https://en.xgllhtx.cn/",
+    "mfaExtension": "https://www.mfa.gov.cn/mfa_eng/xw/fyrbt/202612/t20261201_12070867.html",
+    "yubeng": "https://www.diqing.gov.cn/xwzx/dqyw/202606/20260625_242109.html"
   },
   "unilateral": {
     "snapshotStart": "2026-11-20",
-    "standardThrough": "2026-12-31",
+    "standardThrough": "2028-12-31",
     "maxDays": 30,
     "dayOne": "day after entry",
     "purpose": [
@@ -84,13 +86,14 @@
       "BH",
       "SE",
       "CA",
-      "GB"
+      "GB",
+      "RU"
     ],
     "exceptions": {
-      "RU": "2027-12-31",
       "BN": null
     },
     "sourceIds": [
+      "mfaExtension",
       "mfa",
       "unilateralClock"
     ]
