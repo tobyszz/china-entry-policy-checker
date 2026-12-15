@@ -1,3 +1,13 @@
+# China Entry Checker
+
+[Open the live China Entry Checker](https://chinahiketravel.com/entry-policy/)
+
+Check whether a short tourist visit on an ordinary passport may fit a visa waiver, or whether an onward journey may fit China's 240-hour visa-free transit rules. The hosted tool links to dated government guidance and explains how permitted areas affect a Yunnan itinerary, including Lijiang and Yubeng.
+
+The form runs in your browser. You do not need to enter a name or passport number. Border authorities decide admission. To reuse an answer in print or online, [copy the citation](https://chinahiketravel.com/entry-policy/#citation) and link the relevant government notice alongside it.
+
+Maintained by [China Hike Travel](https://chinahiketravel.com/), a Yunnan walking holiday operator. For the offline edition, use the instructions below and check the policy date in your download.
+
 # China Entry Checker v0.2.1
 Standalone English tourism and transit checker from China Hike Travel; official policy snapshot **2026-12-02**. This is a public beta for trip planning, not immigration approval.
 
